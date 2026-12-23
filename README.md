@@ -15,7 +15,7 @@ It is for TVs that were bought in one country and are used in another: apps miss
 
 ## Tested on real TVs
 
-The author changed these models from the Russia / CIS region to `4971` (Middle East & Africa), with TV software `43.11.78.01`. This was done with the author's own earlier tool, which uses the same method; this program itself has not been tried on a real TV yet.
+The author changed these models from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. This was done with the author's own earlier tool, which uses the same method; this program itself has not been tried on a real TV yet.
 
 | Series | Models |
 |---|---|
