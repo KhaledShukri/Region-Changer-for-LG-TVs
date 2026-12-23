@@ -62,6 +62,7 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 3. Turn **Dev Mode Status** on. The TV restarts.
 4. Open the app again and turn **Key Server** on. A six-letter **passphrase** is shown on the screen.
 5. Connect the TV with a **network cable (LAN)** and choose **Wired** with an automatic address on it. **Do not use Wi-Fi on the TV**; it did not work for us. With the VPN step the cable goes straight from the TV to the computer, and the computer itself stays on Wi-Fi. Without it, plug the TV into the same router as the computer.
+6. Connect the computer to a **router**, **not to a phone's hotspot**. This is important: it did not work for us over a hotspot.
 
 > [!IMPORTANT]
 > The LG account and the developer account must belong to the TV's **original region**, the same country the VPN is set to. For example, a TV from Russia needs a Russian account and a Russian VPN connection. Otherwise the TV may not let you sign in.
@@ -70,7 +71,7 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 
 ### VPN step (only if the store does not open)
 
-You need: this computer on **Wi-Fi**, a **network cable** from the computer to the TV, and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
+You need: this computer on the **Wi-Fi of a router** (not a phone's hotspot), a **network cable** from the computer to the TV, and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
 
 ![The VPN card switched on](docs/vpn-en.png)
 
@@ -161,6 +162,7 @@ The code is one 16-bit number called `contiArea2All`:
 | The passphrase is typed, but the code is still not read | On the TV open **Developer Mode**, turn **Key Server** off and on again, and keep that screen open. Type the passphrase shown now, then press **Test Connection & Read Current Code**. |
 | The program does not connect to the TV | Press **Auto-Scan** first and wait for the TV's IP address. Type the passphrase only after that. |
 | The TV is on Wi-Fi and it does not work | Use a **network cable (LAN)** for the TV, and choose **Wired** with an automatic address on it. Wi-Fi did not work for us. |
+| The computer is on a phone's hotspot and it does not work | Connect the computer to a **router** instead. A hotspot did not work for us. |
 | Developer Mode turned itself off | Open the app on the TV, turn **Dev Mode Status** on again, let the TV restart, then turn **Key Server** on. |
 | The code is written, but a warning says other settings are not confirmed | Usually the TV only needs a restart. Press **Reboot TV**, connect again and let the program check. Do not press Apply again just for this. |
 | **Reboot TV** does not restart the TV | Use the remote, or unplug the TV for a minute. |
