@@ -61,6 +61,9 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 4. Open the app again and turn **Key Server** on. A six-letter **passphrase** is shown on the screen.
 5. Connect the computer to the same network as the TV.
 
+> [!IMPORTANT]
+> The LG account and the developer account must belong to the TV's **original region**, the same country the VPN is set to. For example, a TV from Russia needs a Russian account and a Russian VPN connection. Otherwise the TV may not let you sign in.
+
 **The store does not open, or says it is not available in your country?** The TV has to look as if it is in its original region until Developer Mode is installed. Switch on **Use a VPN** and follow the step below, or use a VPN on your router. You can turn it off afterwards.
 
 ### VPN step (only if the store does not open)
@@ -84,6 +87,8 @@ If the TV gets no address, press **Restart LAN**, or unplug the cable, wait ten 
 3. Choose the new region, or type a code. Press **Apply & Verify Region** and read the question before you agree.
 4. Press **Reboot TV**. When it is back, turn Key Server on and connect again: the program checks that the code held.
 5. On the TV: **Settings > General > System > Location**, and choose your country. If the TV shows "Others", pick the country under **LG Services Country**.
+6. Once the program has confirmed the new code, reset the TV from its own settings: **Settings > General > System > Reset to Initial Settings**. This erases the apps, accounts and settings on the TV; the new area code stays.
+7. Set the TV up again and sign in with an LG account of the **new region**. The account of the old region belongs to the old store.
 
 If the old region is still there after the restart, unplug the TV for a few minutes.
 
