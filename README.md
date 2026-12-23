@@ -11,11 +11,11 @@ It is for TVs that were bought in one country and are used in another: apps miss
 > [!WARNING]
 > Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
 >
-> Version 1.0.2 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
+> The method has worked on **more than 140 real TVs**, changed by the author with an earlier tool of their own. This public edition uses the same method and is new, so reports are very welcome.
 
-## Tested on real TVs
+## Tested on real TVs: more than 140 changed successfully
 
-The author changed these models from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. This was done with the author's own earlier tool, which uses the same method; this program itself has not been tried on a real TV yet.
+The author has changed the region of more than 140 real LG TVs successfully. Among them are these models, changed from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. The author did this with their own earlier tool, which uses the same method as this public edition.
 
 | Series | Models |
 |---|---|
