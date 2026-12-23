@@ -11,7 +11,7 @@ It is for TVs that were bought in one country and are used in another: apps miss
 > [!WARNING]
 > Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
 >
-> Version 1.0.0 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
+> Version 1.0.1 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
 
 ## What it does
 
