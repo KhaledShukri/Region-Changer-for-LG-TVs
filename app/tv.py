@@ -150,12 +150,13 @@ def neighbours(networks):
     return list(dict.fromkeys(found))
 
 
-def find_tvs(networks=None, stopped=never, progress=lambda done, total: None):
-    """(state, addresses). The TV on the shared cable is looked for first.
+def find_tvs(networks=None, stopped=never, progress=lambda done, total: None, shared=""):
+    """(state, addresses). The TV on the shared cable is looked for first. shared: the cable's own address, when it is known.
     'ready': the key server answers. 'choose': something on the cable is unsure, but a TV answers on another network.
     'key_off': only the developer SSH is open. 'dev_off': it looks like an LG TV without Developer Mode. None: nothing."""
     networks = local_networks() if networks is None else networks
-    cable = [n for n in networks if str(n).startswith(SHARED)]
+    own = shared.partition("/")[0]
+    cable = [n for n in networks if str(n).startswith(SHARED) or own and ipaddress.ip_address(own) in n]
     unsure = None
 
     def scan(hosts, test, show=True):
@@ -354,19 +355,19 @@ class TV:
             raise
         return client
 
-    def connect(self):
-        """Signs in, checks that it is still the same TV, and copies the script."""
+    def connect(self, copy=True):
+        """Signs in, checks that it is still the same TV, and copies the script (copy=False: the copy that is already there is used)."""
         for attempt in range(2):
             self._check_stop()
             try:
-                return self._connect()
+                return self._connect(copy)
             except TVError as exc:
                 if exc.key not in ("ssh_closed", "no_key_server") or attempt:
                     raise
                 self.log(f"{exc}. Trying once more", "fix")
                 time.sleep(2)
 
-    def _connect(self):
+    def _connect(self, copy):
         self.close()
         pair = (self.ip, self.passphrase)
         kept = self.keys.get(pair)
@@ -380,7 +381,7 @@ class TV:
                 self.ssh = self._open(["rsa-sha2-512", "rsa-sha2-256"])
         except paramiko.AuthenticationException as exc:
             if self.keys.pop(pair, None):  # the TV made a new key since
-                return self._connect()
+                return self._connect(copy)
             raise TVError("ssh_refused", exc) from exc
         except (paramiko.SSHException, OSError, EOFError) as exc:
             raise TVError("ssh_closed", exc) from exc
@@ -389,12 +390,13 @@ class TV:
         if self.identity and identity != self.identity:  # another TV took this address in the meantime
             self.close()
             raise TVError("other_tv")
-        self.identity, self.id = identity, hashlib.sha256(server).hexdigest()[:16]
+        self.identity, self.id = identity, self.id or hashlib.sha256(server).hexdigest()[:16]  # the window may have given it a better name
         self.keys[pair] = self.key
         if self.card is None:
             self.card = network_card(self.ip)
         self.ssh.get_transport().set_keepalive(15)
-        self._upload()
+        if copy or not self.remote:
+            self._upload()
 
     def _upload(self):
         source, last = resource("change_region.sh").read_bytes().replace(b"\r\n", b"\n"), None
@@ -464,11 +466,11 @@ class TV:
         finally:
             threading.Thread(target=channel.close, daemon=True).start()
 
-    def _look(self, argument, seconds):
+    def _look(self, argument, seconds, copy=True):
         """A harmless question may be asked again when the line dropped."""
         for attempt in range(2):
             if not self.alive():
-                self.connect()
+                self.connect(copy)
             text, status = self.run(argument, seconds)
             if status is not None:
                 break
@@ -493,7 +495,7 @@ class TV:
         stored, checks = None, ""
         try:
             for attempt in range(2):  # reading twice is harmless, writing twice is not
-                checks, _status = self._look("verify", 15)
+                checks, _status = self._look("verify", 15, copy=False)  # the change may still be running from that file
                 stored = parse_verify(checks)
                 if stored is not None:
                     break

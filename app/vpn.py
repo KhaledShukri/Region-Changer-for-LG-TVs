@@ -128,8 +128,9 @@ def _get(address):
     return reply
 
 
-# The first one wins when they disagree one against one. ipinfo is last: it puts some Russian servers in Estonia.
-SERVICES = [_trace, lambda: _get("https://ipwho.is/").json()["country_code"], lambda: _get("https://ipinfo.io/json").json()["country"]]
+# The first ones win when they disagree equally. ipinfo is last: it puts some Russian servers in Estonia.
+SERVICES = [_trace, lambda: _get("https://ipwho.is/").json()["country_code"], lambda: _get("https://api.country.is/").json()["country"],
+            lambda: _get("https://ipinfo.io/json").json()["country"]]
 
 
 def countries(log=lambda text, kind="info": None, tries=1, stopped=never):
@@ -159,6 +160,17 @@ def countries(log=lambda text, kind="info": None, tries=1, stopped=never):
             log(f"The country services do not agree: {', '.join(seen)}", "hint")
         if seen:
             return sorted(seen, key=lambda code: -Counter(seen)[code])  # equal ones stay in the order of SERVICES
+    return []
+
+
+def settled(log=lambda text, kind="info": None, stopped=never, sleep=time.sleep):
+    """countries(), once two looks in a row agree. Right after connecting, the first one can still see the way without the VPN."""
+    seen = countries(log, 3, stopped)
+    for _attempt in range(4):
+        sleep(2)
+        before, seen = seen, countries(log, 3, stopped)
+        if set(before) & set(seen):
+            return seen
     return []
 
 

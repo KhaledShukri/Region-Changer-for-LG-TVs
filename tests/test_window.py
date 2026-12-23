@@ -31,6 +31,48 @@ class Line(unittest.TestCase):
                 ui.App.connect_by_itself(window)
             self.assertEqual(window.on_connect.call_count, expected, (seen, keys))
 
+    def connect(self, failure=None, **state):
+        window, seen = mock.Mock(**{"seen": "ready", "addresses": ["192.168.1.5"], "failed": None, "tried": None, "tv": None, "busy": None, "closing": None, "last": None,
+                                    "result": None, "pending": {}, "facts": {}, "vpn_on": False, **state}), []
+        window.ip.get.return_value, window.passphrase.get.return_value = "192.168.1.5", "AB12CD"
+        window.on_connect = lambda: ui.App.on_connect(window)
+        window.work = lambda _title, _job, done, failed: seen.append((done, failed))
+        ui.App.connect_by_itself(window)
+        return window, seen
+
+    def test_a_short_failure_is_tried_again(self):
+        for key, times in (("ssh_closed", 2), ("no_key_server", 2), ("bad_passphrase", 1), ("ssh_refused", 1)):
+            window, seen = self.connect()
+            window.last = key
+            seen[0][1](key)
+            ui.App.connect_by_itself(window)
+            self.assertEqual(len(seen), times, key)
+
+    def test_a_result_stays_with_its_tv(self):
+        for of, kept in ((("A", "192.168.1.5"), True), (("B", "192.168.1.5"), False), (("A", "192.168.1.9"), False)):
+            window, seen = self.connect(result=("done", 4971), result_of=of)
+            seen[0][0]((mock.Mock(id="A"), 22282, {"code": 22282}, None))
+            self.assertEqual(bool(window.result), kept, of)
+
+    def test_errors_behind_buttons_and_a_full_console(self):
+        window = mock.Mock(lines=[str(n) for n in range(ui.LINES)])
+        ui.App.report_callback_exception(window, ValueError, ValueError("behind a button"), None)
+        self.assertIn("behind a button", window.log.call_args[0][0])
+        ui.App.show_log(window, "00:00:00", "last", "info")
+        self.assertEqual((len(window.lines), window.lines[-1]), (ui.LINES, "00:00:00  last"))
+        window.console.delete.assert_called_once_with("1.0", "2.0")
+
+    def test_old_downloads_are_removed(self):
+        import os
+        folder = Path(tempfile.mkdtemp())
+        for name, file, days in (("a", update.SETUP, 2), ("b", update.SETUP, 0), ("c", "mine.txt", 2)):
+            (folder / (ui.DOWNLOADS + name)).mkdir()
+            (folder / (ui.DOWNLOADS + name) / file).write_text("x")
+            when = ui.time.time() - days * 86400
+            os.utime(folder / (ui.DOWNLOADS + name), (when, when))
+        ui.tidy(folder)
+        self.assertEqual(sorted(p.name[-1] for p in folder.iterdir()), ["b", "c"])
+
     def test_log_hides_the_passphrase(self):
         log = ui.Log(Path(tempfile.mkdtemp()))
         log.secret = "AB12CD"

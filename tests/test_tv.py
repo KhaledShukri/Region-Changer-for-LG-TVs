@@ -60,8 +60,10 @@ class TvTest(unittest.TestCase):
     def test_a_dropped_line_is_never_written_twice(self):
         fake, tv = self.start()
         tv.connect()
-        fake.drop_after_write = True
+        tv.id, fake.drop_after_write = "card-1", True
         self.assertEqual(tv.write(4971), ("unclear", 4971))  # the code is there, but nobody heard the answer to the change
+        self.assertEqual(tv.id, "card-1")  # still the name the window knows it by
+        self.assertEqual(sum("Script copied" in line for line in self.log), 1)  # not again while the change may still run
         self.assertEqual(fake.state["calls"].count("setData"), 1)
 
     def test_silent_tv(self):

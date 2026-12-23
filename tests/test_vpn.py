@@ -57,6 +57,7 @@ class FakeWindows:
 
     def restart_service(self):
         self.restarts += 1
+        return ""
 
 
 START = {"wi-fi": OFF, "ethernet": OFF, "windscribe": OFF}
@@ -110,6 +111,11 @@ class Reading(unittest.TestCase):
         for services, expected in (([lambda: "CA", lambda: "US", lambda: "CA"], "CA"), ([broken, lambda: "DE", lambda: "<html>"], "DE"), ([broken] * 3, "")):
             with mock.patch.object(vpn, "SERVICES", services):
                 self.assertEqual(next(iter(vpn.countries()), ""), expected)
+
+    def test_waits_until_the_country_has_settled(self):
+        for answers, expected in (([["KW"], ["RU", "EE"], ["RU"]], ["RU"]), ([["CA"], ["CA"]], ["CA"]), ([[]] * 5, []), ([["KW"], ["RU"], ["KW"], ["RU"], ["KW"]], [])):
+            with mock.patch.object(vpn, "countries", side_effect=answers):
+                self.assertEqual(vpn.settled(sleep=calm), expected)
 
     def test_a_service_that_puts_russia_in_estonia(self):
         def broken():
@@ -195,6 +201,19 @@ class Sharing(unittest.TestCase):
         self.assertEqual((windows.restarts, windows.now), (1, START))
         windows = FakeWindows(START, addresses=[None])  # not knowing changes nothing
         self.assertEqual((sharing.share(windows, "windscribe", "ethernet", calm), windows.restarts), (["addresses_unknown"], 0))
+
+    def test_left_over_sharing_on_the_cable(self):
+        class Stuck(FakeWindows):
+            def set(self, guid, role):
+                if (guid, role) == ("windscribe", SOURCE) and self.now["ethernet"] == TARGET:
+                    raise RuntimeError("refused")
+                super().set(guid, role)
+        windows = Stuck({**START, "ethernet": TARGET})
+        self.assertEqual(sharing.share(windows, "windscribe", "ethernet", calm), [])
+        self.assertEqual((windows.now["windscribe"], windows.now["ethernet"]), (SOURCE, TARGET))
+        windows = Stuck({**START, "ethernet": TARGET}, refuse=[("windscribe", SOURCE)])
+        self.assertEqual(self.problem(sharing.share, windows, "windscribe", "ethernet", calm), "share_admin")
+        self.assertEqual(windows.now, {**START, "ethernet": TARGET})
 
     def test_changes_in_the_meantime(self):
         for options, more in (({"unplug": ["ethernet"]}, {}), ({}, {"same_country": lambda: False})):

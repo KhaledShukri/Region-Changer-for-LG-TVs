@@ -136,7 +136,9 @@ class Windows:
 
     @staticmethod
     def restart_service():
-        powershell("Restart-Service SharedAccess -Force", 60)
+        """Returns what went wrong, or ''."""
+        result = powershell("Restart-Service SharedAccess -Force -ErrorAction Stop", 60)
+        return "" if result.returncode == 0 else "the sharing service did not restart: " + result.stderr.strip()[-200:]
 
 
 def put(windows, guid, role, sleep):
@@ -176,7 +178,13 @@ def share(windows, vpn, cable, sleep=time.sleep, stopped=never, same_country=lam
         if stopped():
             raise Cancelled()
     try:
-        step(vpn, SOURCE)
+        try:
+            step(vpn, SOURCE)
+        except TVError as exc:
+            if exc.key != "share_failed" or windows.roles().get(cable) != TARGET:
+                raise
+            step(cable, OFF)  # left over from before: Windows can refuse a new source until it is off
+            step(vpn, SOURCE)
         step(cable, TARGET)
         given = windows.gives_addresses(cable)
         if given is False:  # only a certain no is a reason to disturb the connection again
@@ -184,11 +192,11 @@ def share(windows, vpn, cable, sleep=time.sleep, stopped=never, same_country=lam
             step(cable, OFF)
             step(vpn, OFF)
             still(OFF, OFF)
-            windows.restart_service()
+            trouble = windows.restart_service()
             step(vpn, SOURCE)
             step(cable, TARGET)
             if windows.gives_addresses(cable) is False:
-                raise TVError("share_no_address")
+                raise TVError("share_no_address", trouble or "")
         if not same_country():
             raise TVError("share_changed", "the VPN's country changed or is not known")
         given = windows.gives_addresses(cable, 3)  # it can stop again meanwhile

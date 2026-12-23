@@ -1,5 +1,13 @@
 # Changes
 
+## 1.0.4
+
+- The result line belongs to one TV. After connecting another TV it no longer shows the result of the one before.
+- When the connection drops during a change, the program still knows which TV it was, so the check after the restart is not lost. The script on the TV is no longer copied again while the change may still be running.
+- After a short connection failure the program tries again by itself. A wrong passphrase is still tried only once.
+- VPN sharing waits until the VPN's country has settled, and gets past sharing left over on the cable from before.
+- Errors behind buttons are written to the log, old downloaded installers are removed, and a sleeping TV is found also when the shared cable uses another network range.
+
 ## 1.0.3
 
 - The original code of a TV is now remembered by its network card, not only by its key. A factory reset can no longer make the program save the new code as the original, and two TVs can never share one original code. Codes saved by older versions are kept.

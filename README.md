@@ -50,7 +50,7 @@ Other models and software versions may behave differently. If you try one, pleas
 - English and Arabic.
 - Optional VPN, off until you switch it on, for TVs whose store does not open: it gets Windscribe from its makers, connects it and shares it with the TV over a network cable.
 
-**Privacy.** No telemetry, and it never asks for a password other than the TV's own six-letter passphrase, which stays in memory. While it is open and not connected, it looks for the TV on your local network every few seconds. When it opens it asks GitHub whether a newer version of this program exists; nothing is installed until you agree. It talks to nobody else unless you switch the VPN on. Then it gets the Windscribe installer from GitHub, and asks Cloudflare, ipinfo.io and ipwho.is which country your connection appears to be in; while the VPN is shared, the TV asks ipinfo.io the same. A log of the last 30 days is kept only on your computer, without the passphrase.
+**Privacy.** No telemetry, and it never asks for a password other than the TV's own six-letter passphrase, which stays in memory. While it is open and not connected, it looks for the TV on your local network every few seconds. When it opens it asks GitHub whether a newer version of this program exists; nothing is installed until you agree. It talks to nobody else unless you switch the VPN on. Then it gets the Windscribe installer from GitHub, and asks Cloudflare, ipwho.is, country.is and ipinfo.io which country your connection appears to be in; while the VPN is shared, the TV asks ipinfo.io the same. A log of the last 30 days is kept only on your computer, without the passphrase.
 
 ## Install
 

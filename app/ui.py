@@ -5,6 +5,7 @@ import json
 import os
 import queue
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -12,6 +13,7 @@ import tkinter
 import traceback
 import webbrowser
 from ctypes import wintypes
+from pathlib import Path
 from tkinter import filedialog, messagebox
 
 import customtkinter as ctk
@@ -26,6 +28,7 @@ WINDOW, CARD, BORDER, INNER, MUTED, TEXT = "#EEF2FB", "#FFFFFF", "#C3CCE8", "#E9
 ACCENT, ACCENT_DARK, BUTTON, BUTTON_DARK, DANGER = "#D62D68", "#B5214F", "#4A5BD0", "#3C4BB8", "#C81E46"
 COLOURS = {"info": TEXT, "success": "#0E7A4A", "error": "#C01F3C", "warning": "#8A5A00", "hint": "#1F56C4", "section": "#6B3FC4", "fix": "#0B7A70"}
 BUSY_BOX, OK_BOX, PROBLEM_BOX, NOTE_BOX = "#DDE6FF", "#D5F2E2", "#FFEDC2", "#E6F0FA"
+LINES, DOWNLOADS = 5000, "region-changer-"  # the most lines on the screen; how our folders in Temp begin
 STATUS_COLOUR = {regions.TESTED: COLOURS["success"], regions.REPORTED: COLOURS["hint"], regions.LISTED: COLOURS["warning"]}
 OUTLINE = {"fg_color": "transparent", "border_width": 1.35, "text_color": TEXT, "hover_color": INNER, "border_color": MUTED}
 
@@ -71,6 +74,16 @@ def reason(facts):
     return "not_found" if facts.get("searched") else "looking"
 
 
+def tidy(folder=None):
+    """Removes installers this program downloaded more than a day ago. A folder with anything else in it is left alone."""
+    for old in Path(folder or tempfile.gettempdir()).glob(DOWNLOADS + "*"):
+        try:
+            if old.is_dir() and time.time() - old.stat().st_mtime > 86400 and all(re.fullmatch(r"Region-Changer-for-LG-TVs-Setup\.exe|Windscribe_[\d.]+_amd64\.exe", f.name) for f in old.iterdir()):
+                shutil.rmtree(old, ignore_errors=True)
+        except OSError:
+            pass
+
+
 class Log:
     """One file a day, kept for 30 days. The passphrase never gets into it."""
 
@@ -105,7 +118,7 @@ class App(ctk.CTk):
             self.settings = {}
         self.lang = "ar" if self.settings.get("language") == "ar" else "en"
         self.backups, self.file, self.events, self.lines = backups or Backups(), Log(self.folder / "logs"), queue.Queue(), []
-        self.tv = self.current = self.original = self.busy = self.last = self.result = None
+        self.tv = self.current = self.original = self.busy = self.last = self.result = self.result_of = None  # result_of: (TV, its address)
         self.pending = {}  # TV -> code that was written and still needs a look after the restart
         self.failed = self.tried = None  # (address, passphrase) pairs, so nothing is tried again and again by itself
         self.cancelled, self.closing, self.progress = threading.Event(), None, ""
@@ -131,6 +144,10 @@ class App(ctk.CTk):
         self.after(600, self.watch)
         self.after(250, self.search_soon) if search else None
         threading.Thread(target=self.look_for_update, daemon=True).start()
+
+    def report_callback_exception(self, *error):
+        """A windowed program has no console, so an error behind a button would be lost."""
+        self.log("".join(traceback.format_exception(*error)), "error")
 
     # ------------------------------------------------------------ small helpers
     def tr(self, key, **values):
@@ -512,6 +529,10 @@ class App(ctk.CTk):
         self.console.configure(state="normal")
         self.console.insert("end", now + "  ", "time")
         self.console.insert("end", text + "\n", kind)
+        if len(self.lines) > LINES:
+            extra = self.lines[:-LINES]
+            del self.lines[:-LINES]
+            self.console.delete("1.0", f"{1 + sum(line.count(chr(10)) + 1 for line in extra)}.0")
         self.console.configure(state="disabled")
         self.console.see("end")
 
@@ -749,12 +770,12 @@ class App(ctk.CTk):
         self.search_timer = self.after(8000 if self.rounds < 12 else 30000, self.search)
         if self.tv or self.busy or self.searching or time.monotonic() < self.search_after:
             return
-        self.searching, self.rounds = True, self.rounds + 1
+        self.searching, self.rounds, shared = True, self.rounds + 1, self.facts.get("address") or ""
 
         def look():
             found = None
             try:
-                found = find_tvs(stopped=lambda: bool(self.busy or self.closing or self.tv))
+                found = find_tvs(stopped=lambda: bool(self.busy or self.closing or self.tv), shared=shared)
             except Cancelled:
                 pass
             except Exception:  # noqa: BLE001
@@ -817,12 +838,13 @@ class App(ctk.CTk):
 
     def on_scan(self):
         self.disconnect()
+        shared = self.facts.get("address") or ""
 
         def done(found):
             self.show_found(found, True)
             if not found[1]:
                 self.last = None  # the line explains what to check
-        self.work("Auto-Scan", lambda: find_tvs(stopped=self.cancelled.is_set, progress=lambda n, of: self.show_progress(f"{n}/{of}")), done)
+        self.work("Auto-Scan", lambda: find_tvs(stopped=self.cancelled.is_set, progress=lambda n, of: self.show_progress(f"{n}/{of}"), shared=shared), done)
 
     def disconnect(self):
         if self.tv:
@@ -837,6 +859,8 @@ class App(ctk.CTk):
             self.last = "need_pass" if is_address(ip) else "need_ip"
             return self.refresh()
         self.disconnect()
+        if self.result and self.result_of[1] != ip:
+            self.result = None  # it belongs to another TV
 
         def job():
             tv = TV(ip, word, self.log, self.cancelled.is_set)
@@ -854,9 +878,11 @@ class App(ctk.CTk):
             self.tv, self.current, self.original, checked = result
             self.failed = self.tried = None  # after a lost line it may connect once by itself again
             self.log(f"Area code {self.current} ({regions.name(self.current)})", "success")
+            if self.result and self.result_of[0] != self.tv.id:
+                self.result = None  # another TV has this address now
             if checked:
                 wanted = self.pending[self.tv.id]
-                self.result = ("checked" if checked == "done" else checked, wanted)
+                self.result, self.result_of = ("checked" if checked == "done" else checked, wanted), (self.tv.id, ip)
                 self.last = None if checked == "done" else checked
                 if checked in ("done", "same"):
                     self.pending.pop(self.tv.id)
@@ -865,6 +891,8 @@ class App(ctk.CTk):
         def failed(key):
             if key in ("bad_passphrase", "ssh_refused"):
                 self.failed = (ip, word)
+            elif key in ("ssh_closed", "no_key_server"):
+                self.tried = None  # a short failure: the next search may try again
         self.vpn_seen = self.vpn_on and self.facts.get("sharing")
         self.work("Test Connection", job, done, failed)
 
@@ -914,7 +942,7 @@ class App(ctk.CTk):
 
         def done(result):
             key, stored = result
-            self.result, self.last = (key, code), key
+            self.result, self.result_of, self.last = (key, code), (tv.id, tv.ip), key
             if key in ("done", "restart", "partial", "unread", "unclear"):
                 self.pending[tv.id] = code
             else:
@@ -962,7 +990,7 @@ class App(ctk.CTk):
         def done(path):
             os.startfile(path)
             self.last, self.facts_at = "vpn_downloaded", 0.0
-        self.work("Install VPN", lambda: self.vpn.download(tempfile.mkdtemp(prefix="windscribe-"), lambda share: self.show_progress(f"{share:.0%}")), done)
+        self.work("Install VPN", lambda: self.vpn.download(tempfile.mkdtemp(prefix=DOWNLOADS), lambda share: self.show_progress(f"{share:.0%}")), done)
 
     def on_vpn_sign(self):
         """The name and password are typed inside Windscribe, never here."""
@@ -984,7 +1012,7 @@ class App(ctk.CTk):
             if kind and not self.ask(lambda: self.confirm(self.tr("vpn_share"), self.tr("ask_remote", kind=kind), icon="warning", default="no")):
                 raise Cancelled()
             self.vpn.connect(place)
-            seen = vpn.countries(self.log, 3, stopped)
+            seen = vpn.settled(self.log, stopped)
             if not seen:
                 raise TVError("country_unknown")
             self.log(f"The VPN comes out in {seen[0]}", "success")
@@ -1043,6 +1071,7 @@ class App(ctk.CTk):
 
     # ------------------------------------------------------------ a newer version
     def look_for_update(self):
+        tidy()
         found = update.newer()
         if found:
             self.events.put(lambda: (setattr(self, "new_version", found), self.show_update()))
@@ -1057,4 +1086,4 @@ class App(ctk.CTk):
             def done(path):
                 os.startfile(path)
                 self.after(300, self.on_close)
-            self.work("Update", lambda: update.fetch(self.new_version, tempfile.mkdtemp(prefix="region-changer-")), done)
+            self.work("Update", lambda: update.fetch(self.new_version, tempfile.mkdtemp(prefix=DOWNLOADS)), done)
