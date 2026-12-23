@@ -22,6 +22,7 @@ REGIONS = [
     Region(4971, "Middle East & Africa (Gulf, Kuwait)", "الشرق الأوسط وأفريقيا (الخليج، الكويت)", TESTED),
     Region(17211, "Middle East & Africa (other hardware)", "الشرق الأوسط وأفريقيا (هاردوير تاني)", LISTED),
     Region(22282, "United States", "أمريكا", TESTED),
+    Region(3637, "Russia / CIS (original code of C6, G6)", "روسيا ودول الكومنولث (الكود الأصلي لشاشات C6 و G6)", REPORTED),
     Region(3640, "Russia / CIS", "روسيا ودول الكومنولث", REPORTED),
     Region(3122, "European Union", "الاتحاد الأوروبي", REPORTED),
     Region(19461, "European Union (other hardware)", "الاتحاد الأوروبي (هاردوير تاني)", LISTED),

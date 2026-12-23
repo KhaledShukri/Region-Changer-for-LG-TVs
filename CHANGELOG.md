@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.2
+
+- New code in the list: `3637`, Russia / CIS. It is the original code of the Russian C6, G6 and MRGB TVs named in the guide. `3640` stays in the list.
+- The guide now names the real TV models and the TV software the method was used on.
+
 ## 1.0.1
 
 - The project moved to its final address, https://github.com/KhaledShukri/Region-Changer-for-LG-TVs. The guide button and the update check use it. Nothing else changed.

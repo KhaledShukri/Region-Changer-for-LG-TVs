@@ -11,7 +11,7 @@ It is for TVs that were bought in one country and are used in another: apps miss
 > [!WARNING]
 > Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
 >
-> Version 1.0.1 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
+> Version 1.0.2 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
 
 ## Tested on real TVs
 
@@ -22,6 +22,14 @@ The author changed these models from `3637` (Russia / CIS) to `4971` (Middle Eas
 | OLED C6 | `OLED48C6RLA`, `OLED55C6RLA`, `OLED65C6RLA`, `OLED77C6RLA`, `OLED83C6RLA` |
 | OLED G6 | `OLED65G6RLA`, `OLED77G6RLA` |
 | MRGB | `65MRGB86B6A` |
+
+**The new code stays.** The author reports that the new area code, which is stored in the TV's NVRAM, was still there after:
+
+- a factory reset,
+- an In-Stop from the service menu,
+- a TV software update from `43.11.78` to `43.22.38`.
+
+The TV did not go back to the old code.
 
 Other models and software versions may behave differently. If you try one, please [tell us how it went](../../issues).
 
@@ -95,6 +103,7 @@ To go back at any time: connect, then **Restore Original**, then reboot.
 | `4971` | Middle East & Africa (Gulf, Kuwait) | AJ JA IL | ✔ Tested |
 | `17211` | Middle East & Africa (other hardware) | KR | ▲ Listed |
 | `22282` | United States | US | ✔ Tested |
+| `3637` | Russia / CIS (original code of C6, G6) | EU | ● Reported |
 | `3640` | Russia / CIS | EU | ● Reported |
 | `3122` | European Union | EU | ● Reported |
 | `19461` | European Union (other hardware) | KR | ▲ Listed |
