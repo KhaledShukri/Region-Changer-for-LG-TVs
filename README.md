@@ -17,7 +17,7 @@ It is for TVs that were bought in one country and are used in another: apps miss
 
 The author has changed the region of 141 real LG TVs successfully. Among them are these models, changed from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. The author did this with their own earlier tool, which uses the same method as this public edition.
 
-**This public edition too:** the author ran it from another computer on the same models listed below, and changed them from Russia / CIS to Middle East & Africa successfully.
+**This public edition too:** the author ran it from another computer on the same models listed below, and changed them from Russia / CIS to Middle East & Africa successfully. They followed the steps of this guide exactly, including the program's VPN step.
 
 | Series | Models |
 |---|---|
