@@ -2,7 +2,7 @@
 
 **English** · [العربية](README.ar.md)
 
-A small Windows program that changes the area code (region) of an LG webOS TV. You pick a country group from a list, or type any code, and one button puts the TV's original code back.
+A Windows program that changes the area code (region) of an LG webOS TV. You pick a country group from a list, or type any code, and one button puts the TV's original code back.
 
 ![The program connected to a TV](docs/window-en.png)
 
@@ -61,7 +61,7 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 2. On the TV, open the content store and install the **Developer Mode** app. Sign in with that account.
 3. Turn **Dev Mode Status** on. The TV restarts.
 4. Open the app again and turn **Key Server** on. A six-letter **passphrase** is shown on the screen.
-5. Connect the computer to the same network as the TV.
+5. Connect the TV with a **network cable (LAN)** and choose **Wired** with an automatic address on it. **Do not use Wi-Fi on the TV**; it did not work for us. With the VPN step the cable goes straight from the TV to the computer, and the computer itself stays on Wi-Fi. Without it, plug the TV into the same router as the computer.
 
 > [!IMPORTANT]
 > The LG account and the developer account must belong to the TV's **original region**, the same country the VPN is set to. For example, a TV from Russia needs a Russian account and a Russian VPN connection. Otherwise the TV may not let you sign in.
@@ -151,6 +151,35 @@ The code is one 16-bit number called `contiArea2All`:
 | 12 to 15 | Hardware group | 1 = Asia, Middle East & Africa |
 
 `code = continent + group × 128 + hardware × 4096`
+
+## Problems and fixes
+
+**What happened to us on real TVs:**
+
+| Problem | Fix |
+|---|---|
+| The passphrase is typed, but the code is still not read | On the TV open **Developer Mode**, turn **Key Server** off and on again, and keep that screen open. Type the passphrase shown now, then press **Test Connection & Read Current Code**. |
+| The program does not connect to the TV | Press **Auto-Scan** first and wait for the TV's IP address. Type the passphrase only after that. |
+| The TV is on Wi-Fi and it does not work | Use a **network cable (LAN)** for the TV, and choose **Wired** with an automatic address on it. Wi-Fi did not work for us. |
+| Developer Mode turned itself off | Open the app on the TV, turn **Dev Mode Status** on again, let the TV restart, then turn **Key Server** on. |
+| The code is written, but a warning says other settings are not confirmed | Usually the TV only needs a restart. Press **Reboot TV**, connect again and let the program check. Do not press Apply again just for this. |
+| **Reboot TV** does not restart the TV | Use the remote, or unplug the TV for a minute. |
+| The same error keeps coming back on one TV | Try another TV if you can. For us it was once the TV itself, not the program. |
+
+**Other messages you may see:**
+
+| Message | Fix |
+|---|---|
+| No TV was found | TV on, cable in, **Developer Mode** and **Key Server** on, and **Allow LAN Traffic** on in Windscribe. Then **Restart LAN** and **Auto-Scan**. |
+| The passphrase is wrong | Copy it again, minding capital and small letters. It may have changed. |
+| The TV rejected the login key, or the connection dropped | Turn **Key Server** off and on, copy the new passphrase and connect again. |
+| The TV refused the change, or the script could not be copied | Restart the TV, turn Developer Mode on again and retry. |
+| The TV gets no address or no internet over the cable | Press **Restart LAN**, or unplug the cable for ten seconds. If that fails, restart the computer and press button 3. |
+| The cable brings the internet to this computer | Get the internet over Wi-Fi and keep the cable only for the TV. |
+| Another connection is already shared | In Windows' Network Connections turn Sharing off on every connection, then press button 3. |
+| The VPN did not connect | Check the internet and the message inside Windscribe, or try another place. |
+
+Still stuck? Press **Save Log** and [open an issue](../../issues).
 
 ## Did it work on your TV?
 
