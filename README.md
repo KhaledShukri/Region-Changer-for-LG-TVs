@@ -82,8 +82,8 @@ If the TV gets no address, press **Restart LAN**, or unplug the cable, wait ten 
 
 ## Change the region
 
-1. The program finds the TV by itself. If not, press **Auto-Scan**, or type the address shown in the TV's network settings.
-2. Type the passphrase exactly as shown. It connects by itself, or press **Test Connection & Read Current Code**. The current code appears, and the original is saved.
+1. **First get the TV's IP address:** press **Auto-Scan** and wait until the address appears (the program also looks for the TV by itself). If nothing is found, type the address shown in the TV's network settings.
+2. **Only then** type the passphrase exactly as shown. It connects by itself, or press **Test Connection & Read Current Code**. The current code appears, and the original is saved.
 3. Choose the new region, or type a code. Press **Apply & Verify Region** and read the question before you agree.
 4. Press **Reboot TV**. When it is back, turn Key Server on and connect again: the program checks that the code held.
 5. On the TV: **Settings > General > System > Location**, and choose your country. If the TV shows "Others", pick the country under **LG Services Country**.
