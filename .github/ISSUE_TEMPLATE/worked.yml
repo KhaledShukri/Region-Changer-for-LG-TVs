@@ -1,0 +1,23 @@
+name: It worked on my TV
+description: Helps others know which codes really work
+title: "Worked: [model], [old code] to [new code]"
+labels: ["worked"]
+body:
+  - type: input
+    id: model
+    attributes: {label: TV model, placeholder: OLED77C5PUA}
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes: {label: webOS version and firmware, placeholder: "webOS 10.3.0, 33.30.97"}
+    validations: {required: true}
+  - type: input
+    id: codes
+    attributes: {label: Code before and code after, placeholder: "22282 to 4971"}
+    validations: {required: true}
+  - type: input
+    id: country
+    attributes: {label: Country chosen on the TV afterwards}
+  - type: textarea
+    id: notes
+    attributes: {label: "What works now, what does not", description: "Apps, channels, Wi-Fi"}

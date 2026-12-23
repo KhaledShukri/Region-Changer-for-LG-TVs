@@ -1,0 +1,163 @@
+# Region Changer for LG TVs
+
+**English** · [العربية](README.ar.md)
+
+A small Windows program that changes the area code (region) of an LG webOS TV. You pick a country group from a list, or type any code, and one button puts the TV's original code back.
+
+![The program connected to a TV](docs/window-en.png)
+
+It is for TVs that were bought in one country and are used in another: apps missing from the store, services that will not open, the wrong country list.
+
+> [!WARNING]
+> Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
+>
+> Version 1.0.0 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
+
+## What it does
+
+- Finds the TV on your network and reads its code.
+- Saves the TV's **original code** on your computer before anything is written. **Restore Original** puts it back.
+- Changes to any region in the list below, or to a code you type.
+- Reads the code back after writing, checks the TV's other services too, and tells you honestly: changed, waiting for a restart, refused, or unclear. It never writes twice by itself.
+- After the restart it checks the code once more when you connect again.
+- One line at the bottom always says why it is waiting and what to do next. Every step has **Cancel**.
+- English and Arabic.
+- Optional VPN, off until you switch it on, for TVs whose store does not open: it gets Windscribe from its makers, connects it and shares it with the TV over a network cable.
+
+**Privacy.** No telemetry, and it never asks for a password other than the TV's own six-letter passphrase, which stays in memory. While it is open and not connected, it looks for the TV on your local network every few seconds. When it opens it asks GitHub whether a newer version of this program exists; nothing is installed until you agree. It talks to nobody else unless you switch the VPN on. Then it gets the Windscribe installer from GitHub, and asks Cloudflare, ipinfo.io and ipwho.is which country your connection appears to be in; while the VPN is shared, the TV asks ipinfo.io the same. A log of the last 30 days is kept only on your computer, without the passphrase.
+
+## Install
+
+1. Download `Region-Changer-for-LG-TVs-Setup.exe` from the [**Releases**](../../releases/latest) page of this project.
+2. Run it. It installs for your user only and needs no administrator rights. Windows may show a blue SmartScreen window because the file is not signed: choose **More info**, then **Run anyway**.
+
+Prefer to run it from the source? See [Run from source](#run-from-source).
+
+## Prepare the TV (once)
+
+1. Create a free account on [LG's developer site](https://webostv.developer.lge.com/).
+2. On the TV, open the content store and install the **Developer Mode** app. Sign in with that account.
+3. Turn **Dev Mode Status** on. The TV restarts.
+4. Open the app again and turn **Key Server** on. A six-letter **passphrase** is shown on the screen.
+5. Connect the computer to the same network as the TV.
+
+**The store does not open, or says it is not available in your country?** The TV has to look as if it is in its original region until Developer Mode is installed. Switch on **Use a VPN** and follow the step below, or use a VPN on your router. You can turn it off afterwards.
+
+### VPN step (only if the store does not open)
+
+You need: this computer on **Wi-Fi**, a **network cable** from the computer to the TV, and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
+
+![The VPN card switched on](docs/vpn-en.png)
+
+1. Switch on **Use a VPN**, then press **1. Install VPN**. The installer comes from Windscribe's own releases on GitHub. Its checksum and signature are checked before it opens.
+2. Press **2. Login** and sign in inside the Windscribe window. This tool never asks for, sees or stores your user name or password. In Windscribe's settings, turn on **Allow LAN Traffic**.
+3. Choose the TV's original country, then press **3. Connect VPN + Share**. Windows asks for administrator permission, because it allows only administrators to share a connection.
+4. On the TV choose **Wired** with an automatic address, open the store and install **Developer Mode**.
+5. When you are done, press **Stop sharing and VPN**. Until then Windows keeps the sharing, also after a restart of the computer.
+
+If the TV gets no address, press **Restart LAN**, or unplug the cable, wait ten seconds and plug it in again. Sharing uses Windows' own Internet Connection Sharing; the tool refuses to start if another connection is already shared, and puts everything back if a step fails.
+
+## Change the region
+
+1. The program finds the TV by itself. If not, press **Auto-Scan**, or type the address shown in the TV's network settings.
+2. Type the passphrase exactly as shown. It connects by itself, or press **Test Connection & Read Current Code**. The current code appears, and the original is saved.
+3. Choose the new region, or type a code. Press **Apply & Verify Region** and read the question before you agree.
+4. Press **Reboot TV**. When it is back, turn Key Server on and connect again: the program checks that the code held.
+5. On the TV: **Settings > General > System > Location**, and choose your country. If the TV shows "Others", pick the country under **LG Services Country**.
+
+If the old region is still there after the restart, unplug the TV for a few minutes.
+
+To go back at any time: connect, then **Restore Original**, then reboot.
+
+## Which code is which
+
+| Mark | Meaning |
+|---|---|
+| ✔ Tested | Used on real TVs by the makers of this tool or of the original script |
+| ● Reported | A user published that this exact code worked |
+| ▲ Listed | Copied from the original table. Nobody has confirmed it to us yet |
+
+<!-- codes -->
+| Code | Region | Hardware group | Status |
+|---|---|---|---|
+| `4971` | Middle East & Africa (Gulf, Kuwait) | AJ JA IL | ✔ Tested |
+| `17211` | Middle East & Africa (other hardware) | KR | ▲ Listed |
+| `22282` | United States | US | ✔ Tested |
+| `3640` | Russia / CIS | EU | ● Reported |
+| `3122` | European Union | EU | ● Reported |
+| `19461` | European Union (other hardware) | KR | ▲ Listed |
+| `18362` | Canada | KR | ▲ Listed |
+| `18456` | Mexico | KR | ▲ Listed |
+| `18789` | Brazil | KR | ▲ Listed |
+| `19123` | Argentina | KR | ▲ Listed |
+| `18876` | Chile | KR | ▲ Listed |
+| `17560` | Colombia | KR | ▲ Listed |
+| `19251` | Ecuador | KR | ▲ Listed |
+| `19033` | Peru | KR | ▲ Listed |
+| `17679` | Panama | KR | ▲ Listed |
+| `18584` | Honduras (1) | KR | ▲ Listed |
+| `18618` | Honduras (2) | KR | ▲ Listed |
+| `13741` | China | CN HK | ▲ Listed |
+| `17816` | China (other hardware) | KR | ▲ Listed |
+| `13869` | Hong Kong | CN HK | ▲ Listed |
+| `17930` | Hong Kong (other hardware 1) | KR | ▲ Listed |
+| `17935` | Hong Kong (other hardware 2) | KR | ▲ Listed |
+| `17432` | Taiwan | KR | ▲ Listed |
+| `19345` | Japan | KR | ▲ Listed |
+| `15670` | Philippines | CN HK | ▲ Listed |
+| `4837` | Singapore | AJ JA IL | ▲ Listed |
+<!-- /codes -->
+
+**Other hardware** means the same country group on a different kind of board. Look at your TV's present code first. The program tells you whether the new code has the same hardware group as your TV; stay in the same group when you can.
+
+**Moving to the European Union?** People report that a TV set to the EU cannot leave it from its own service menu. This tool may then be the only way back, so keep your original code.
+
+### How a code is built
+
+The code is one 16-bit number called `contiArea2All`:
+
+| Bits | Meaning | Example: 4971 |
+|---|---|---|
+| 0 to 6 | Continent index | 107 |
+| 7 to 11 | Language and country group | 6 = Middle East & Africa |
+| 12 to 15 | Hardware group | 1 = Asia, Middle East & Africa |
+
+`code = continent + group × 128 + hardware × 4096`
+
+## Did it work on your TV?
+
+Please [open an "It worked" report](../../issues/new?template=worked.yml) with the model, the webOS version and the two codes. That is how a ▲ becomes a ●, and it helps the next person more than anything else. If the tool helped you, a ⭐ makes it easier for others to find.
+
+## Questions
+
+**Does it need root?** No. It uses LG's own Developer Mode.
+
+**Will an update from LG undo it?** Not reported so far. A future update may also close this method.
+
+**Where is my original code kept?** In `%LOCALAPPDATA%\Region Changer for LG TVs\original-codes.json`. Write it on paper too.
+
+**"The TV refused the change".** Nothing was changed. Your version probably blocks this method. Please report the model and version.
+
+**"The connection to the TV dropped" or "The TV rejected the login key".** Developer Mode may have expired: open the app on the TV, extend the session, turn Key Server off and on, and connect again.
+
+**Channels or Wi-Fi changed after the switch.** Tuners and Wi-Fi channels depend on the region. Use **Restore Original**.
+
+**Mac or Linux?** There is no installer, but the source may run there. Not tested.
+
+## Run from source
+
+Python 3.12 on Windows:
+
+```
+py -3.12 -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python main.py
+```
+
+Tests use a pretend TV on your own computer (they need Git Bash and Node.js): `.venv\Scripts\python -m unittest discover -s tests`. To build the installer: `powershell -ExecutionPolicy Bypass -File build.ps1` (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)).
+
+## Credits and licence
+
+The method and the script `change_region.sh` come from [lennylxx/lg-geolock-bypass](https://github.com/lennylxx/lg-geolock-bypass) (MIT). Please star that project too. This program adds the window, the checks, the saved original code and the Arabic text. [MIT licence](LICENSE).
+
+LG and webOS are trademarks of LG Electronics. They are named here only to say which TVs the tool works with.

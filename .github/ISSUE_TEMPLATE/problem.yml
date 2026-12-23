@@ -1,0 +1,18 @@
+name: Problem
+description: Something did not work
+labels: ["problem"]
+body:
+  - type: input
+    id: model
+    attributes: {label: TV model and webOS version, placeholder: "OLED55C4, webOS 9.2"}
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes: {label: "What did you do, and what did the program say?"}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes:
+      label: Console log
+      description: "Press Copy above the console in the program and paste here. It contains the TV's local address and code, never the passphrase or the key."
+      render: text
