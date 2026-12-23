@@ -71,6 +71,9 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 
 ### VPN step (only if the store does not open)
 
+> [!IMPORTANT]
+> **You must download and install Windscribe for this step.** It is not included in this program. Button **1. Install VPN** downloads it for you from its makers (internet needed, once only), or get it yourself from [windscribe.com](https://windscribe.com/download). Then sign in with your own Windscribe account.
+
 You need: this computer on the **Wi-Fi of a router** (not a phone's hotspot), a **network cable** from the computer to the TV, and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
 
 ![The VPN card switched on](docs/vpn-en.png)
@@ -179,6 +182,7 @@ The code is one 16-bit number called `contiArea2All`:
 | The TV gets no address or no internet over the cable | Press **Restart LAN**, or unplug the cable for ten seconds. If that fails, restart the computer and press button 3. |
 | The cable brings the internet to this computer | Get the internet over Wi-Fi and keep the cable only for the TV. |
 | Another connection is already shared | In Windows' Network Connections turn Sharing off on every connection, then press button 3. |
+| Windscribe is not installed | It is not included in this program. Press **1. Install VPN** to download it, finish its installer, then press **2. Login**. |
 | The VPN did not connect | Check the internet and the message inside Windscribe, or try another place. |
 
 Still stuck? Press **Save Log** and [open an issue](../../issues).
