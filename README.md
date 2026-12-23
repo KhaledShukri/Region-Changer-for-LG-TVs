@@ -13,6 +13,18 @@ It is for TVs that were bought in one country and are used in another: apps miss
 >
 > Version 1.0.1 is new. The method and the codes marked ✔ were used on real TVs, but this window and its VPN step have so far been tested only with a pretend TV. Reports are very welcome.
 
+## Tested on real TVs
+
+The author changed these models from the Russia / CIS region to `4971` (Middle East & Africa), with TV software `43.11.78.01`. This was done with the author's own earlier tool, which uses the same method; this program itself has not been tried on a real TV yet.
+
+| Series | Models |
+|---|---|
+| OLED C6 | `OLED48C6RLA`, `OLED55C6RLA`, `OLED65C6RLA`, `OLED77C6RLA`, `OLED83C6RLA` |
+| OLED G6 | `OLED65G6RLA`, `OLED77G6RLA` |
+| MRGB | `65MRGB86B6A` |
+
+Other models and software versions may behave differently. If you try one, please [tell us how it went](../../issues).
+
 ## What it does
 
 - Finds the TV on your network and reads its code.
