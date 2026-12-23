@@ -147,6 +147,34 @@ class BackupTest(unittest.TestCase):
         self.assertEqual(store.keep("tv2", 3640, "192.168.1.9")["code"], 3640)
         self.assertEqual(tvs.Backups(self.path).load()["tv1"]["code"], 22282)
 
+    def test_a_factory_reset_and_twins(self):
+        store = tvs.Backups(self.path)
+        self.assertEqual(store.keep("key1", 3637, "", "card-a")["id"], "card-a")
+        self.assertEqual(store.keep("key2", 4971, "", "card-a")["code"], 3637)  # a new key after a factory reset: still the same TV
+        self.assertEqual(store.keep("key1", 22282, "", "card-b")["code"], 22282)  # another TV with the same key keeps its own code
+        self.assertEqual(store.keep("key1", 4971, "", "card-a")["code"], 3637)
+
+    def test_without_the_network_card(self):
+        store = tvs.Backups(self.path)
+        store.keep("key1", 3637, "", "card-a")
+        self.assertEqual(store.keep("key1", 4971, "")["code"], 3637)
+        store.keep("key1", 22282, "", "card-b")
+        self.assertEqual(store.keep("key1", 4971, "")["code"], 4971)  # two TVs fit: nothing is guessed
+
+    def test_a_file_of_an_older_version(self):
+        self.path.write_text(json.dumps({"key1": {"code": 3637, "ip": "192.168.1.5", "saved": "2026-12-23 20:00"}}))
+        store = tvs.Backups(self.path)
+        self.assertEqual(store.keep("key1", 4971, "", "card-a")["code"], 3637)
+        self.assertEqual(list(store.load()), ["card-a"])
+
+    def test_network_card(self):
+        row = "Interface: 192.168.137.1 --- 0xf\n  192.168.137.5         A4-AE-12-20-5B-AF     dynamic\n  192.168.137.55        a4-ae-12-20-5b-aa     dynamic\n"
+        with mock.patch.object(tvs.subprocess, "run", return_value=mock.Mock(stdout=row)):
+            card = tvs.network_card("192.168.137.5")
+            self.assertRegex(card, r"^card-[0-9a-f]{16}$")
+            self.assertNotEqual(card, tvs.network_card("192.168.137.55"))
+            self.assertEqual(tvs.network_card("192.168.137.9"), "")
+
     def test_a_broken_file_stops_everything(self):
         self.path.write_text("{broken")
         with self.assertRaises(tvs.TVError) as caught:

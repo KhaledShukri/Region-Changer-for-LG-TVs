@@ -46,6 +46,8 @@ TEXTS = {
     "connection": ("🔌 Connection", "🔌 الاتصال"),
     "ip": ("TV IP Address", "عنوان IP بتاع الشاشة"),
     "scan": ("Auto-Scan", "بحث تلقائي"),
+    "wiring": ("TV: network cable (LAN), not Wi-Fi. Computer: a router, not a phone hotspot.\nScan first, then type the passphrase.",
+               "الشاشة: كابل شبكة (LAN) مش واي فاي. الكمبيوتر: راوتر مش هوت سبوت.\nابحث الأول، وبعدين اكتب الباسفريز."),
     "menu_idle": ("Scan to find the TV", "دوس بحث عشان تلاقي الشاشة"),
     "menu_choose": ("Choose your TV", "اختار شاشتك"),
     "menu_none": ("No TV found", "مفيش شاشة ظاهرة"),
@@ -117,8 +119,8 @@ TEXTS = {
     "ask_lan": ("Restart the network cable connection “{name}”?\n\nThis briefly disconnects the TV and any remote session on it.",
                 "إعادة تشغيل كارت الشبكة «{name}»؟\n\nاتصال الشاشة وأي جلسة تحكم عن بُعد على الكارت ده هينقطعوا مؤقتًا."),
     "ask_update": ("Download and install version {version} now?\n\nThis program will close so the installer can run.", "تنزل وتثبّت النسخة {version} دلوقتي؟\n\nالبرنامج هيقفل عشان ملف التثبيت يشتغل."),
-    "restart_note": ("Code {code} is on the TV.\n\nRestart the TV now. Then choose your country on it:\nSettings > General > System > Location.",
-                     "الكود {code} بقى على الشاشة.\n\nأعد تشغيل الشاشة دلوقتي، وبعدها اختار بلدك منها:\nSettings > General > System > Location."),
+    "restart_note": ("Code {code} is on the TV.\n\nRestart the TV now. Then choose your country on it:\nSettings > General > System > Location.\n\nWhen the program has confirmed the code, reset the TV from its settings and sign in with an LG account of the new region.",
+                     "الكود {code} بقى على الشاشة.\n\nأعد تشغيل الشاشة دلوقتي، وبعدها اختار بلدك منها:\nSettings > General > System > Location.\n\nولما البرنامج يأكد الكود، اعمل فورمات للشاشة من إعداداتها وادخل بحساب LG من المنطقة الجديدة."),
 }
 
 # key: (English problem, what to do, Arabic problem, what to do)
@@ -131,7 +133,7 @@ PROBLEMS = {
     "choose": ("More than one device answers, or the one on the cable is not certain.", "Choose the address of your TV from the list.", "فيه أكتر من جهاز بيرد، أو جهاز الكابل مش مؤكد.", "اختار عنوان شاشتك من القايمة."),
     "key_off": ("The TV was found, but its Key Server is off.", "On the TV open Developer Mode, turn Key Server ON and keep that screen open.", "الشاشة موجودة بس Key Server مقفول.", "على الشاشة افتح Developer Mode، وشغّل Key Server وسيب الصفحة مفتوحة."),
     "dev_off": ("Something like an LG TV is on the cable, but Developer Mode is off.", "On the TV open the Developer Mode app and turn Dev Mode Status and Key Server on.", "فيه جهاز شبه شاشة LG على الكابل، بس Developer Mode مقفول.", "افتح تطبيق Developer Mode على الشاشة وشغّل Dev Mode Status و Key Server."),
-    "not_found": ("No TV was found.", "1) TV on, on the same network as this computer. 2) Developer Mode and Key Server on. 3) No store or no app? Switch on Use a VPN above.", "الشاشة مش لاقيها.", "1) الشاشة مفتوحة وعلى نفس شبكة الكمبيوتر. 2) Developer Mode و Key Server شغالين. 3) المتجر مش بيفتح؟ شغّل «استخدم VPN» فوق."),
+    "not_found": ("No TV was found.", "1) TV on, on a network cable (not Wi-Fi), and this computer on a router (not a phone hotspot). 2) Developer Mode and Key Server on. 3) No store or no app? Switch on Use a VPN above.", "الشاشة مش لاقيها.", "1) الشاشة مفتوحة وعلى كابل شبكة (مش واي فاي)، والكمبيوتر على راوتر (مش هوت سبوت). 2) Developer Mode و Key Server شغالين. 3) المتجر مش بيفتح؟ شغّل «استخدم VPN» فوق."),
     "not_found_cable": ("No TV was found.", "1) Cable from this computer to the TV, TV set to automatic address. 2) Developer Mode and Key Server on. 3) Allow LAN Traffic on in Windscribe.", "الشاشة مش لاقيها.", "1) كابل من الكمبيوتر للشاشة، والعنوان على الشاشة أوتوماتيك. 2) Developer Mode و Key Server شغالين. 3) فعّل Allow LAN Traffic في Windscribe."),
     "no_key_server": ("The Key Server is off, or the TV does not answer.", "On the TV open Developer Mode, turn Key Server ON and keep that screen open. Check the IP address.", "الـ Key Server مقفول أو الشاشة مش بترد.", "على الشاشة افتح Developer Mode، وشغّل Key Server وسيب الصفحة مفتوحة. وتأكد إن عنوان IP صح."),
     "bad_passphrase": ("The passphrase is wrong.", "Copy it again from the Developer Mode app, minding capital and small letters. It may have changed.", "الـ Passphrase غلط.", "انقلها تاني من تطبيق Developer Mode، وخلي بالك من الحروف الكبيرة والصغيرة. ممكن تكون اتغيرت."),
@@ -139,7 +141,7 @@ PROBLEMS = {
     "ssh_closed": ("The connection to the TV dropped.", "Check that the TV is on and Developer Mode is still on, then press the button again.", "الاتصال بالشاشة اتقطع.", "اتأكد إن الشاشة شغالة وإن Developer Mode لسه مفتوح، وبعدين اضغط الزرار تاني."),
     "other_tv": ("A different TV, or a new key, answers on this address now.", "Check the address and press Test Connection.", "شاشة تانية أو مفتاح جديد بيرد على العنوان ده دلوقتي.", "راجع العنوان واضغط اختبار الاتصال."),
     "upload": ("The script could not be copied to the TV.", "Restart the TV, turn Developer Mode on again and retry.", "ملف التعديل ما اترفعش على الشاشة.", "اعمل ريستارت للشاشة، وشغّل Developer Mode تاني وجرّب."),
-    "read": ("The Area Code could not be read from the TV.", "Check Developer Mode is on and press Test Connection again. Some very new versions may block it.", "ما قدرش يقرا كود المنطقة من الشاشة.", "اتأكد إن Developer Mode شغال، واضغط اختبار الاتصال تاني. ممكن إصدار جديد جدًا يكون قافله."),
+    "read": ("The Area Code could not be read from the TV.", "On the TV turn Key Server off and on, type the passphrase shown now and press Test Connection. Some very new versions may block it.", "ما قدرش يقرا كود المنطقة من الشاشة.", "على الشاشة اقفل Key Server وشغّله تاني، واكتب الـ Passphrase اللي ظاهرة دلوقتي، واضغط اختبار الاتصال. ممكن إصدار جديد جدًا يكون قافله."),
     "backup": ("The file with your original codes cannot be read or written. Nothing was changed on the TV.", "Open the data folder from the console's folder button and check original-codes.json.", "ملف الأكواد الأصلية مابيتقريش أو مابيتكتبش. مفيش حاجة اتغيرت على الشاشة.", "افتح فولدر البيانات من زرار الفولدر في الكونسول وراجع original-codes.json."),
     # the change
     "bad_code": ("The region code is missing or not valid.", "Choose a region from the list, or type a code.", "كود المنطقة ناقص أو مش صحيح.", "اختار منطقة من القايمة، أو اكتب كود."),
@@ -151,7 +153,7 @@ PROBLEMS = {
     "same": ("The new code was not stored.", "Press Apply again. If it repeats, restart the TV and retry.", "الكود الجديد ماتحفظش.", "اضغط تطبيق تاني. لو اتكررت اعمل ريستارت للشاشة وجرّب."),
     "unread": ("The TV accepted the change, but it could not be read back.", "Press Test Connection to check it without writing again.", "الشاشة قبلت التغيير، بس ماقدرناش نقراه تاني.", "اضغط اختبار الاتصال عشان تكمل الفحص من غير كتابة جديدة."),
     "unclear": ("The TV gave no clear answer to the change.", "Press Test Connection and look at the code before trying again. Nothing is written twice by itself.", "الشاشة ماردتش رد واضح على التغيير.", "اضغط اختبار الاتصال وشوف الكود قبل ما تجرب تاني. مفيش كتابة بتتكرر لوحدها."),
-    "rebooted": ("The TV accepted the restart.", "When it is back, turn Key Server on and connect again to check the code, then choose your country on the TV.", "الشاشة قبلت إعادة التشغيل.", "لما ترجع شغّل Key Server واتصل تاني عشان نراجع الكود، وبعدها اختار بلدك من الشاشة."),
+    "rebooted": ("The TV accepted the restart.", "When it is back, the program connects again by itself and checks the code. If it does not, turn Key Server on and connect. Then choose your country on the TV.", "الشاشة قبلت إعادة التشغيل.", "لما ترجع البرنامج هيتصل لوحده ويراجع الكود. لو ما اتصلش شغّل Key Server واتصل. وبعدها اختار بلدك من الشاشة."),
     "reboot_refused": ("The TV refused the reboot command.", "Press Reboot TV again. If it repeats, unplug the TV for a minute.", "الشاشة رفضت أمر إعادة التشغيل.", "اضغط إعادة تشغيل الشاشة تاني. لو اتكررت افصلها من الكهرباء دقيقة."),
     "reboot_unclear": ("The restart is not confirmed.", "Look at the TV itself. If it did not restart, use its remote or unplug it for a minute.", "إعادة التشغيل مش مؤكدة.", "بص على الشاشة نفسها. لو ماعملتش ريستارت، استخدم الريموت أو افصلها دقيقة."),
     # the VPN
@@ -167,7 +169,7 @@ PROBLEMS = {
     "country_unknown": ("The country of the VPN connection is not known, so it was not shared.", "Check Windscribe and the internet, then press button 3 again.", "بلد اتصال الـ VPN مش معروف، فالمشاركة مابدأتش.", "راجع Windscribe والنت واضغط الزرار 3 تاني."),
     "vpn_stopped": ("Sharing and the VPN are off.", "Your connections are as they were. Nothing more to do.", "المشاركة والـ VPN اتقفلوا.", "الاتصالات رجعت زي ما كانت. مفيش حاجة تانية مطلوبة."),
     # sharing
-    "shared": ("The VPN is shared with the TV.", "On the TV choose Wired with automatic address, open its store and install Developer Mode.", "الـ VPN متشارك مع الشاشة.", "خلي الشاشة على Wired والعنوان أوتوماتيك، وافتح المتجر ونزّل Developer Mode."),
+    "shared": ("The VPN is shared with the TV.", "On the TV choose Wired with automatic address, sign in with an LG account of the TV's original country, and install Developer Mode from its store.", "الـ VPN متشارك مع الشاشة.", "خلي الشاشة على Wired والعنوان أوتوماتيك، وسجّل دخول بحساب LG من بلد الشاشة الأصلي، ونزّل Developer Mode من المتجر."),
     "no_device": ("Sharing is on, but no device has answered on the cable yet.", "Check the cable and set the TV to automatic address. Use Restart LAN if needed.", "المشاركة شغالة، بس لسه مفيش جهاز بيرد على الكابل.", "راجع الكابل واختار عنوان أوتوماتيك على الشاشة. لو لزم، اضغط إعادة تشغيل LAN."),
     "addresses_unknown": ("Sharing is on, but it could not be confirmed that Windows gives the TV an address.", "Look at the network status on the TV.", "المشاركة شغالة، بس ماقدرناش نتأكد إن الويندوز بيدي الشاشة عنوان.", "راجع حالة اتصال الشبكة على الشاشة."),
     "not_kept": ("Sharing works, but the setting for restarts of this computer could not be changed.", "After a restart press button 3 again if the TV has no internet.", "المشاركة تمام، بس إعداد إعادة تشغيل الكمبيوتر ماقدرناش نغيّره.", "بعد أي ريستارت اضغط الزرار 3 تاني لو الشاشة مفيهاش نت."),

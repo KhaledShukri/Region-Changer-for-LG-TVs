@@ -109,7 +109,19 @@ class Reading(unittest.TestCase):
             raise vpn.requests.ConnectionError
         for services, expected in (([lambda: "CA", lambda: "US", lambda: "CA"], "CA"), ([broken, lambda: "DE", lambda: "<html>"], "DE"), ([broken] * 3, "")):
             with mock.patch.object(vpn, "SERVICES", services):
-                self.assertEqual(vpn.country(), expected)
+                self.assertEqual(next(iter(vpn.countries()), ""), expected)
+
+    def test_a_service_that_puts_russia_in_estonia(self):
+        def broken():
+            raise vpn.requests.ConnectionError
+        ru, ee = lambda: "RU", lambda: "EE"
+        for services, expected in (([ru, ru, ee], ["RU", "RU", "EE"]), ([broken, ru, ee], ["RU", "EE"]), ([broken, broken, ee], ["EE"])):
+            with mock.patch.object(vpn, "SERVICES", services):
+                self.assertEqual(vpn.countries(), expected)
+                self.assertTrue(vpn.same_country(["RU", "EE"]))
+                self.assertFalse(vpn.same_country(["KW"]))
+        with mock.patch.object(vpn, "SERVICES", [broken]):
+            self.assertFalse(vpn.same_country(["RU"]))
 
 
 class Download(unittest.TestCase):

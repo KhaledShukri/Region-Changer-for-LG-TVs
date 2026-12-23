@@ -25,6 +25,10 @@ The author has changed the region of 141 real LG TVs successfully. Among them ar
 | OLED G6 | `OLED65G6RLA`, `OLED77G6RLA` |
 | MRGB | `65MRGB86B6A` |
 
+![Two laptops with the author's earlier tool](docs/earlier-tool.jpg)
+
+*The author's earlier tool, set to 4971, during the work on real TVs. It is a private tool; this public edition looks similar.*
+
 **The new code stays.** The author reports that the new area code, which is stored in the TV's NVRAM, was still there after:
 
 - a factory reset,
@@ -91,10 +95,14 @@ If the TV gets no address, press **Restart LAN**, or unplug the cable, wait ten 
 1. **First get the TV's IP address:** press **Auto-Scan** and wait until the address appears (the program also looks for the TV by itself). If nothing is found, type the address shown in the TV's network settings.
 2. **Only then** type the passphrase exactly as shown. It connects by itself, or press **Test Connection & Read Current Code**. The current code appears, and the original is saved.
 3. Choose the new region, or type a code. Press **Apply & Verify Region** and read the question before you agree.
-4. Press **Reboot TV**. When it is back, turn Key Server on and connect again: the program checks that the code held.
+4. Press **Reboot TV**. When it is back, the program connects again by itself and checks that the code held. If it does not, turn Key Server on and connect.
 5. On the TV: **Settings > General > System > Location**, and choose your country. If the TV shows "Others", pick the country under **LG Services Country**.
 6. Once the program has confirmed the new code, reset the TV from its own settings: **Settings > General > System > Reset to Initial Settings**. This erases the apps, accounts and settings on the TV; the new area code stays.
 7. Set the TV up again and sign in with an LG account of the **new region**. The account of the old region belongs to the old store.
+
+![A real TV offering the Middle East countries](docs/tv-location.jpg)
+
+*A real TV after the change: Middle East countries and Kuwait City are offered during the setup.*
 
 If the old region is still there after the restart, unplug the TV for a few minutes.
 

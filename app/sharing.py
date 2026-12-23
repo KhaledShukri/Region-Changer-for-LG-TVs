@@ -282,17 +282,17 @@ MEMORY, ANSWER, STOP = "sharing.json", "sharing-answer.json", "sharing-stop"
 
 
 def main(action, folder, *details):
-    """Runs as administrator: 'on' <vpn> <cable> <country>, 'off', or 'restart' <cable>. The answer file tells the window how it went."""
+    """Runs as administrator: 'on' <vpn> <cable> <countries, with commas>, 'off', or 'restart' <cable>. The answer file tells the window how it went."""
     folder = Path(folder)
     memory, result = folder / MEMORY, {"ok": True, "notes": []}
     try:
         pythoncom.CoInitialize()
         if action == "on":
-            tunnel, cable, country = details
+            tunnel, cable, seen = details
             found = adapters()
             if not any(a["guid"] == cable and not a["internet"] for a in cables(found)) or not any(a["guid"] == tunnel for a in found):
                 raise TVError("share_changed")
-            result["notes"] = share(Windows(), tunnel, cable, stopped=(folder / STOP).exists, same_country=lambda: vpns.country(tries=3) == country)
+            result["notes"] = share(Windows(), tunnel, cable, stopped=(folder / STOP).exists, same_country=lambda: vpns.same_country(seen.split(",")))
             old = json.loads(memory.read_text(encoding="utf-8")).get("keep") if memory.exists() else None
             keep = keep_after_restart()
             if not keep:

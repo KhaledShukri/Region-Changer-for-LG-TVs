@@ -22,6 +22,15 @@ class Line(unittest.TestCase):
         for facts, expected in steps:
             self.assertEqual(ui.reason(facts), expected, facts)
 
+    def test_connects_by_itself_after_a_restart(self):
+        pair = ("192.168.1.5", "AB12CD")
+        for seen, keys, expected in (("ready", {}, 1), ("key_off", {pair: "key"}, 1), ("key_off", {}, 0), ("dev_off", {pair: "key"}, 0)):
+            window = mock.Mock(seen=seen, addresses=[pair[0]], failed=None, tried=None, tv=None, busy=None, last="rebooted")
+            window.ip.get.return_value, window.passphrase.get.return_value = pair
+            with mock.patch.object(ui.TV, "keys", keys):
+                ui.App.connect_by_itself(window)
+            self.assertEqual(window.on_connect.call_count, expected, (seen, keys))
+
     def test_log_hides_the_passphrase(self):
         log = ui.Log(Path(tempfile.mkdtemp()))
         log.secret = "AB12CD"

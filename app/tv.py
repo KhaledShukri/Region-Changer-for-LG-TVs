@@ -265,6 +265,17 @@ def judge(text, code):
 
 
 # ---------------------------------------------------------------- the original code of every TV
+def network_card(ip):
+    """A fingerprint of the TV's network card, or ''. A factory reset can give the TV a new key, but its network card stays the same."""
+    try:
+        text = subprocess.run(["arp", "-a", ip], capture_output=True, text=True, errors="replace", timeout=10, creationflags=HIDDEN).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    found = {card.lower() for card in re.findall(rf"^\s*{re.escape(ip)}\s+((?:[0-9a-f]{{2}}-){{5}}[0-9a-f]{{2}})\b", text, re.IGNORECASE | re.MULTILINE)}
+    found -= {"00-00-00-00-00-00", "ff-ff-ff-ff-ff-ff"}
+    return "card-" + hashlib.sha256(found.pop().encode()).hexdigest()[:16] if len(found) == 1 else ""
+
+
 class Backups:
     """The first code ever read from a TV is its original. It is written once and never replaced."""
 
@@ -280,17 +291,28 @@ class Backups:
         except (OSError, ValueError) as exc:
             raise TVError("backup", exc) from exc  # never start again on top of a file that cannot be read
 
-    def keep(self, tv_id, code, ip):
+    @staticmethod
+    def find(data, key, card):
+        """The name of this TV in the file. The network card decides; the key only when the card is not known."""
+        if card:
+            return card
+        same = [name for name, entry in data.items() if entry.get("key") == key]
+        return same[0] if key not in data and len(same) == 1 else key
+
+    def keep(self, key, code, ip, card=""):
+        """The saved entry of this TV, with its name in the file as 'id'."""
         data = self.load()
-        if tv_id not in data:
-            data[tv_id] = {"code": code, "ip": ip, "saved": time.strftime("%Y-%m-%d %H:%M")}
+        name = self.find(data, key, card)
+        if name not in data:
+            old = data.pop(key, None) if card else None  # saved without the card, for example by version 1.0.2
+            data[name] = {**(old or {"code": code, "ip": ip, "saved": time.strftime("%Y-%m-%d %H:%M")}), "key": key}
             spare = self.path.with_suffix(".tmp")
             try:
                 spare.write_text(json.dumps(data, indent=1), encoding="utf-8")
                 os.replace(spare, self.path)
             except OSError as exc:
                 raise TVError("backup", exc) from exc
-        return data[tv_id]
+        return {**data[name], "id": name}
 
 
 # ---------------------------------------------------------------- one TV
@@ -299,7 +321,7 @@ class TV:
 
     def __init__(self, ip, passphrase, log=lambda text, kind="info": None, stopped=never):
         self.ip, self.passphrase, self.log, self.stopped = ip.strip(), passphrase.strip(), log, stopped
-        self.ssh = self.id = self.identity = self.remote = self.key = None
+        self.ssh = self.id = self.identity = self.remote = self.key = self.card = None
 
     def _check_stop(self):
         if self.stopped():
@@ -369,6 +391,8 @@ class TV:
             raise TVError("other_tv")
         self.identity, self.id = identity, hashlib.sha256(server).hexdigest()[:16]
         self.keys[pair] = self.key
+        if self.card is None:
+            self.card = network_card(self.ip)
         self.ssh.get_transport().set_keepalive(15)
         self._upload()
 

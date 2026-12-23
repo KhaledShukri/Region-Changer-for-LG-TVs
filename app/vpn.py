@@ -128,34 +128,43 @@ def _get(address):
     return reply
 
 
-SERVICES = [_trace, lambda: _get("https://ipinfo.io/json").json()["country"], lambda: _get("https://ipwho.is/").json()["country_code"]]
+# The first one wins when they disagree one against one. ipinfo is last: it puts some Russian servers in Estonia.
+SERVICES = [_trace, lambda: _get("https://ipwho.is/").json()["country_code"], lambda: _get("https://ipinfo.io/json").json()["country"]]
 
 
-def country(log=lambda text, kind="info": None, tries=1, stopped=never):
-    """The two letters of the country websites see now, or ''. Several services are asked at once, because one list alone is sometimes wrong or slow."""
+def countries(log=lambda text, kind="info": None, tries=1, stopped=never):
+    """The country websites see now, as every service answers it: ['RU', 'RU', 'EE']. The most likely one is first.
+    Several services are asked at once, because one list alone is sometimes wrong or slow."""
     for attempt in range(tries):
         if stopped():
             raise Cancelled()
         if attempt:
             time.sleep(1)
-        seen, pool = [], ThreadPoolExecutor(len(SERVICES))
+        answers, pool = {}, ThreadPoolExecutor(len(SERVICES))
         try:
-            for answer in as_completed([pool.submit(service) for service in SERVICES], timeout=8):
+            order = {pool.submit(service): place for place, service in enumerate(SERVICES)}
+            for answer in as_completed(order, timeout=8):
                 try:
                     code = answer.result()
                 except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
                     continue
                 if re.fullmatch(r"[A-Z]{2}", str(code)):
-                    seen.append(code)
+                    answers[order[answer]] = code
         except TimeoutError:
             pass
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
+        seen = [answers[place] for place in sorted(answers)]
         if len(set(seen)) > 1:
             log(f"The country services do not agree: {', '.join(seen)}", "hint")
         if seen:
-            return Counter(seen).most_common(1)[0][0]
-    return ""
+            return sorted(seen, key=lambda code: -Counter(seen)[code])  # equal ones stay in the order of SERVICES
+    return []
+
+
+def same_country(before, tries=3):
+    """Does at least one service still name a country it named before? One that is missing or wrong must not stop the sharing."""
+    return any(set(before) & set(countries()) for _attempt in range(tries))
 
 
 def read_status(text):

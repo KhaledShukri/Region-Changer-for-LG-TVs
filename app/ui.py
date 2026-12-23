@@ -284,7 +284,8 @@ class App(ctk.CTk):
         self.scan_button = self.button(row, "scan", self.on_scan, 0xE721, width=118)
         self.scan_button.pack(side="left", padx=(8, 0))
         self.menu = ctk.CTkOptionMenu(card, values=[""], command=self.on_pick)
-        self.menu.pack(fill="x", padx=18, pady=(0, 10))
+        self.menu.pack(fill="x", padx=18, pady=(0, 4))
+        self.label(card, "wiring", 11, wraplength=480, justify="left").pack(anchor="w", padx=18, pady=(0, 4))
         self.label(card, "passphrase").pack(anchor="w", padx=18, pady=(4, 0))
         self.passphrase = ctk.CTkEntry(card, placeholder_text="ABCDEF")
         self.passphrase.pack(fill="x", padx=18, pady=(2, 12))
@@ -445,7 +446,7 @@ class App(ctk.CTk):
         place = f"{f['place']} · {f['country']}" if f.get("place") and f.get("country") else f.get("place") or f.get("country") or "?"
         self.light("connect", f.get("connected"), place if f.get("connected") else "")
         self.light("share", f.get("gives", None) if f.get("sharing") and f.get("gives") is False else f.get("sharing"))
-        self.light("tv", None if not self.tv_exit else self.tv_exit == f.get("country"), self.tv_exit or "")
+        self.light("tv", None if not self.tv_exit else self.tv_exit in f.get("countries", []), self.tv_exit or "")
         # header, status and the line at the bottom
         cable = f.get("cable") if self.vpn_on else None
         self.steps = {"cable": cable, "vpn": f.get("connected") if self.vpn_on else None, "sharing": f.get("gives") if f.get("sharing") else f.get("sharing"),
@@ -716,8 +717,9 @@ class App(ctk.CTk):
         facts.update(sharing.look())
         old, same = self.facts, ("place", "connected", "route")
         if facts["connected"]:  # the country is asked again only when the connections changed
-            known = old.get("country") if all(old.get(k) == facts.get(k) for k in same) and not country else ""
-            facts["country"] = known or vpn.country(self.log)
+            known = old.get("countries") if all(old.get(k) == facts.get(k) for k in same) and not country else []
+            facts["countries"] = known or vpn.countries(self.log)
+            facts["country"] = next(iter(facts["countries"]), "")
         if facts["login"] and (places or len(self.places) == len(vpn.START)):
             facts["places"] = self.vpn.places()
         return facts
@@ -787,8 +789,9 @@ class App(ctk.CTk):
         self.show_menu()
 
     def connect_by_itself(self):
+        """With the key server on, or without it after a restart of the TV: its key is still in memory."""
         pair = (self.ip.get().strip(), self.passphrase.get().strip())
-        if self.seen == "ready" and pair[0] in self.addresses and is_passphrase(pair[1]) and pair not in (self.failed, self.tried) and not self.tv and not self.busy and (not self.last or self.last in NOTICES | {"ssh_closed", "no_key_server"}):
+        if (self.seen == "ready" or self.seen == "key_off" and pair in TV.keys) and pair[0] in self.addresses and is_passphrase(pair[1]) and pair not in (self.failed, self.tried) and not self.tv and not self.busy and (not self.last or self.last in NOTICES | {"ssh_closed", "no_key_server"}):
             self.tried = pair
             self.on_connect()
 
@@ -839,7 +842,8 @@ class App(ctk.CTk):
             tv = TV(ip, word, self.log, self.cancelled.is_set)
             tv.connect()
             code, checked = tv.read(), None
-            entry = self.backups.keep(tv.id, code, ip)
+            entry = self.backups.keep(tv.id, code, ip, tv.card)
+            tv.id = entry["id"]
             if tv.id in self.pending:
                 checked, code = tv.check(self.pending[tv.id])
             if self.vpn_seen:
@@ -980,10 +984,10 @@ class App(ctk.CTk):
             if kind and not self.ask(lambda: self.confirm(self.tr("vpn_share"), self.tr("ask_remote", kind=kind), icon="warning", default="no")):
                 raise Cancelled()
             self.vpn.connect(place)
-            country = vpn.country(self.log, 3, stopped)
-            if not country:
+            seen = vpn.countries(self.log, 3, stopped)
+            if not seen:
                 raise TVError("country_unknown")
-            self.log(f"The VPN comes out in {country}", "success")
+            self.log(f"The VPN comes out in {seen[0]}", "success")
             for attempt in range(4):  # the VPN's connection needs a moment to appear
                 try:
                     tunnel, cable = sharing.choose(sharing.adapters(), lambda n: self.ask(lambda: self.pick("ask_tunnel", n)), lambda n: self.ask(lambda: self.pick("ask_cable", n)))
@@ -993,7 +997,7 @@ class App(ctk.CTk):
                         raise
                     time.sleep(1.5)
             self.log(f"Sharing “{tunnel['name']}” with the TV over “{cable['name']}”")
-            notes = sharing.ask_windows("on", tunnel["guid"], cable["guid"], country, stopped=stopped)
+            notes = sharing.ask_windows("on", tunnel["guid"], cable["guid"], ",".join(dict.fromkeys(seen)), stopped=stopped)
             facts = self.read_facts()
             try:
                 if facts.get("address") and sharing.devices(facts["address"], 20, stopped) == []:
