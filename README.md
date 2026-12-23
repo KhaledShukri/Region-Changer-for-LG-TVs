@@ -11,11 +11,13 @@ It is for TVs that were bought in one country and are used in another: apps miss
 > [!WARNING]
 > Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
 >
-> The method has worked on **141 real TVs**, changed by the author with an earlier tool of their own. This public edition uses the same method and is new, so reports are very welcome.
+> The method has worked on **141 real TVs**, changed by the author with an earlier tool of their own. This public edition uses the same method and has also changed a real TV successfully. It is new, so reports are very welcome.
 
 ## Tested on real TVs: 141 changed successfully
 
 The author has changed the region of 141 real LG TVs successfully. Among them are these models, changed from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. The author did this with their own earlier tool, which uses the same method as this public edition.
+
+**This public edition too:** the author ran it from another computer and changed a real TV from Russia / CIS to Middle East & Africa successfully.
 
 | Series | Models |
 |---|---|
