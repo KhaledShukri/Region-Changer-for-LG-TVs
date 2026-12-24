@@ -13,6 +13,11 @@ It is for TVs that were bought in one country and are used in another: apps miss
 >
 > The method has worked on **141 real TVs**, changed by the author with an earlier tool of their own. This public edition uses the same method and has also worked on real TVs. It is new, so reports are very welcome.
 
+> [!CAUTION]
+> ### 🔴 (IMPORTANT: a direct network cable is required)
+> - **Connect the computer and the TV with a network cable (LAN).**
+> - **Plug it straight into the LAN port of the laptop or computer. Do not use an adapter or converter, such as USB to LAN.**
+
 ## Tested on real TVs: 141 changed successfully
 
 The author has changed the region of 141 real LG TVs successfully. Among them are these models, changed from `3637` (Russia / CIS) to `4971` (Middle East & Africa), with TV software `43.11.78.01`. The author did this with their own earlier tool, which uses the same method as this public edition.
@@ -65,7 +70,7 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 2. On the TV, open the content store and install the **Developer Mode** app. Sign in with that account.
 3. Turn **Dev Mode Status** on. The TV restarts.
 4. Open the app again and turn **Key Server** on. A six-letter **passphrase** is shown on the screen.
-5. Connect the TV with a **network cable (LAN)** and choose **Wired** with an automatic address on it. **Do not use Wi-Fi on the TV**; it did not work for us. With the VPN step the cable goes straight from the TV to the computer, and the computer itself stays on Wi-Fi. Without it, plug the TV into the same router as the computer.
+5. Connect the TV with a **network cable (LAN)** and choose **Wired** with an automatic address on it. **Do not use Wi-Fi on the TV**; it did not work for us. 🔴 **The cable goes straight from the TV to the LAN port of the laptop or computer (no adapter or converter)**, and the computer itself stays on Wi-Fi.
 6. Connect the computer to a **router**, **not to a phone's hotspot**. This is important: it did not work for us over a hotspot.
 
 > [!IMPORTANT]
@@ -78,7 +83,7 @@ Prefer to run it from the source? See [Run from source](#run-from-source).
 > [!IMPORTANT]
 > **You must download and install Windscribe for this step.** It is not included in this program. Button **1. Install VPN** downloads it for you from its makers (internet needed, once only), or get it yourself from [windscribe.com](https://windscribe.com/download). Then sign in with your own Windscribe account.
 
-You need: this computer on the **Wi-Fi of a router** (not a phone's hotspot), a **network cable** from the computer to the TV, and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
+You need: this computer on the **Wi-Fi of a router** (not a phone's hotspot), a **network cable** from the TV straight to the computer's own LAN port (**no adapter or converter**), and your own account with [Windscribe](https://windscribe.com/), a separate VPN program. Its free plan covers some countries; the others are marked **(Pro)** in the list.
 
 ![The VPN card switched on](docs/vpn-en.png)
 
@@ -173,6 +178,7 @@ The code is one 16-bit number called `contiArea2All`:
 | The passphrase is typed, but the code is still not read | On the TV open **Developer Mode**, turn **Key Server** off and on again, and keep that screen open. Type the passphrase shown now, then press **Test Connection & Read Current Code**. |
 | The program does not connect to the TV | Press **Auto-Scan** first and wait for the TV's IP address. Type the passphrase only after that. |
 | The TV is on Wi-Fi and it does not work | Use a **network cable (LAN)** for the TV, and choose **Wired** with an automatic address on it. Wi-Fi did not work for us. |
+| The cable goes through an adapter or converter (such as USB to LAN) | Plug the cable **straight into the LAN port** of the laptop or computer. |
 | The computer is on a phone's hotspot and it does not work | Connect the computer to a **router** instead. A hotspot did not work for us. |
 | Developer Mode turned itself off | Open the app on the TV, turn **Dev Mode Status** on again, let the TV restart, then turn **Key Server** on. |
 | The code is written, but a warning says other settings are not confirmed | Usually the TV only needs a restart. Press **Reboot TV**, connect again and let the program check. Do not press Apply again just for this. |
