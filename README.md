@@ -8,6 +8,18 @@ A Windows program that changes the area code (region) of an LG webOS TV. You pic
 
 It is for TVs that were bought in one country and are used in another: apps missing from the store, services that will not open, the wrong country list.
 
+## The idea in short
+
+The problem: an LG TV bought in one country keeps that country's region, so its store offers the wrong apps and some services will not open in your country.
+
+To change the region you first need LG's **Developer Mode** app, and the store only offers it when the TV looks as if it is still in its **original** country. So the program:
+
+1. **Connects through a VPN set to the TV's original country** (optional, only when the store will not open). The TV is shared this connection over a LAN cable, so to the store it looks as if it is back home and lets you in.
+2. You install **Developer Mode** from the store and turn on its **Key Server**. Developer Mode opens a developer connection on the TV (an SSH port, with the passphrase it shows on screen).
+3. Over that developer connection the program **writes the new region code**, then reads it back to confirm. The VPN can be switched off afterwards.
+
+Nothing is forced open: it uses LG's own Developer Mode, the same way app developers do.
+
 > [!WARNING]
 > Unofficial tool, not affiliated with LG. Changing the region is at your own risk. It can affect apps, TV channels, Wi-Fi channels and the warranty. If your TV already works well in its region, leave it alone.
 >
